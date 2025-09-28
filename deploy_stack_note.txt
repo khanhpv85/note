@@ -1,0 +1,73 @@
+# Access key
+    AKIAUEKYIDQJ7WRSSPAN
+# Secret access key
+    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
+# Regioin
+    ap-southeast-1/ap-northeast-1 (Jp)
+
+# Environment activate
+    pyenv activate env3.11.7_notary
+
+# First, check your current AWS configuration:
+    aws configure list
+# List all available profiles:
+    aws configure list-profiles
+# Switch profiles using environment variable:
+    export AWS_PROFILE=khanhpv.dev
+# Change region
+    aws configure set region ap-northeast-1 --profile khanhpv.dev
+
+# Create the policy
+aws iam create-policy \
+    --policy-name CloudFormationS3Policy \
+    --policy-document ./infras/aws/cloudformation_policy.json
+
+# Attach the policy to your user
+aws iam attach-user-policy \
+    --user-name ai_user.law \
+    --policy-arn arn:aws:iam::284189793299:policy/CloudFormationS3Policy
+
+aws cloudformation validate-template \
+    --template-body "file:///Users/khanhpv/Dev/cs/agentic-ai/crewai-notary-agentic/infras/aws/s3_stack.yaml"
+
+### Click "Add permissions" and then "Attach existing policies directly". Search for a policy that grants iam:CreatePolicy (like AdministratorAccess for testing, but use caution in production) and select it. Click "Attach policies".
+
+aws cloudformation create-stack \
+    --stack-name S3Stack \
+    --template-body "file:///Users/khanhpv/Dev/cs/agentic-ai/crewai-notary-agentic/infras/aws/s3_stack.yaml" \
+    --parameters ParameterKey=BucketName,ParameterValue=ai-law.llm-datasets-bucket
+
+##First, authenticate Docker to your ECR registry
+aws ecr get-login-password --region ap-northeast-1 | docker login --username AWS --password-stdin 763104351884.dkr.ecr.ap-northeast-1.amazonaws.com
+
+
+##Then, attempt to pull the image:
+#https://github.com/aws/deep-learning-containers/blob/master/available_images.md
+docker pull 763104351884.dkr.ecr.ap-northeast-1.amazonaws.com/huggingface-pytorch-inference:2.1.0-transformers4.37.0-cpu-py310-ubuntu22.04
+
+HF_TASK=text-generation
+HF_MODEL_ID=Qwen/Qwen2.5-3B
+PEFT_ADAPTER=s3://your-bucket/lora-adapter/
+763104351884.dkr.ecr.ap-northeast-1.amazonaws.com/huggingface-pytorch-inference:2.1.0-transformers4.37.0-cpu-py310-ubuntu22.04
+
+##Build
+docker build --no-cache -t hf-custom:transformers .
+
+docker run -it --rm hf-custom:transformers /bin/bash python3 -c "from transformers import pipeline; print('OK')" pip show transformers pytorch
+
+docker tag hf-custom:transformers4.51.3 \
+284189793299.dkr.ecr.ap-northeast-1.amazonaws.com/huggingface-pytorch-inference:2.3.0-transformers4.51.3-cpu
+
+#Law account
+aws ecr get-login-password --region ap-northeast-1 | docker login --username AWS --password-stdin 284189793299.dkr.ecr.ap-northeast-1.amazonaws.com
+
+aws ecr create-repository \
+  --repository-name huggingface-pytorch-inference \
+  --region ap-northeast-1
+
+#torchvision:0.22.0, torch:2.7.0, peft:0.7.1
+docker push 284189793299.dkr.ecr.ap-northeast-1.amazonaws.com/huggingface-pytorch-inference:2.7.0-transformers4.52.3-cpu-py310-ubuntu22.04
+
+##Repositories https://ap-northeast-1.console.aws.amazon.com/ecr/private-registry/repositories?region=ap-northeast-1
+
+docker builder prune --all --force

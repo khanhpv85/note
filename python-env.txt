@@ -1,0 +1,57 @@
+pip3 install torch torchvision
+pip show torch (depend on system/cloud)
+
+$ curl https://pyenv.run | bash
+echo 'export PYENV_ROOT="$HOME/.pyenv"' >> ~/.bashrc
+echo 'export PATH="$PYENV_ROOT/bin:$PATH"' >> ~/.bashrc
+echo -e 'if command -v pyenv 1>/dev/null 2>&1; then\n eval "$(pyenv init -)"\nfi' >> ~/.bashrc
+pyenv versions
+pyenv install 3.10
+pyenv global 3.10.17
+
+# Restart shell
+exec "$SHELL"
+
+python3 -m venv venv
+source venv/bin/activate
+wget -qO- https://astral.sh/uv/install.sh | sh
+source $HOME/.local/bin/env
+
+uv pip install -r requirements.txt 
+
+nano ~/.zshrc
+eval "$(pyenv init --path)"
+eval "$(pyenv init -)"
+
+pyenv install --list | grep "3.12"
+pyenv install 3.12.3
+
+pyenv versions
+pyenv global 3.10.17
+
+## After that need to create virtual al VScode
+pyenv virtualenvs
+pyenv virtualenv 3.11.7 env3.11.7
+pyenv activate env3.11.7
+pyenv deactivate
+pyenv uninstall env3.11.7
+
+poetry env info -p
+
+#### remove & install package###
+pip cache purge
+poetry update
+poetry remove crewai_tools
+poetry add crewai_tools@0.38.1
+
+###
+poetry shell
+python
+import crewai_tools
+print(dir(crewai_tools))
+
+### run script & test
+python scripts/embed_datasets
+poetry run python -m scripts.embed_datasets
+poetry run pytest tests/test_s3_tool.py -v
+poetry run pytest tests/ -v

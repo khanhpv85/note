@@ -1,0 +1,26 @@
+ 591  git rm -r --cached $(find . -type d -name '__pycache__')
+  592  git status
+  593  git rm -r --cached ./src/.env
+  594  git rm -r --cached ./src/.env.dev 
+  595  git status
+  596  git status
+  597  git status
+  598  git status
+  599  git add .
+  600  git commit -m ".gitignore added"
+  601  git push
+  602  git push origin main
+  603  git pull
+  604  git pull main origin
+  605  git pull origin main
+  606  git status
+  607  git remote set-url --add --push origin git@github.com:khanhpv85/agentic-ai.git
+  608  git status
+  609  git remote add khanhpv-repo git@github.com:khanhpv85/agentic-ai.git
+  610  git status
+  611  git push khanhpv-repo main
+
+#revert to before adding
+git rebase --abort
+
+  git remote add ai.dkt git@github.com:DT-Knowledge-and-technology/AI-Notary-Agentic.git

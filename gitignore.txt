@@ -1,0 +1,11 @@
+# Ignore all __pycache__ folders everywhere
+# git rm -r --cached $(find . -type d -name '__pycache__')
+__pycache__/
+
+# Other common Python ignores
+*.py[cod]
+*.egg-info/
+.env
+.env.dev
+.venv
+gitignore.txt
