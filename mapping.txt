@@ -1,0 +1,12 @@
+Dark.SA
+Hi a StephenChow.SA Timothy.DevOps
+Nhờ a/e mapping các domain dưới đây đến Staging giúp e/a với nhé. Thank all
+https://stg-ws.oshennessyglobel.club/ 
+https://stg-admin.oshennessyglobel.club/ 
+https://stg-portal.oshennessyglobel.club/ 
+https://stg-game.oshennessyglobel.club/ 
+https://stg-client.oshennessyglobel.club/ 
+
+Chắc là giống https://stg-api.oshennessyglobel.club hả Timothy.DevOps
+Rose.SA
+Nhờ anh em trỏ mấy domain này về nlb này nhé: nlb-os-hennessy-staging-eks-44514b1d2e99b87c.elb.ap-east-1.amazonaws.com
